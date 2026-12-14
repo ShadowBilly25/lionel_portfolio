@@ -50,7 +50,7 @@ const projects: Project[] = [
             'JSTL',
         ],
         image: '/images/projects/EventHallManager.PNG',
-        github: 'https://github.com/ShadowBilly25/EventHallManagerPerso',
+        github: 'https://github.com/ShadowBilly25/EventHallManager',
         demo: 'https://eventhallmanagerperso.onrender.com/login',
         featured: true,
     },
