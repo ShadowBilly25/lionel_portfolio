@@ -1,57 +1,87 @@
+import { useState } from 'react'
 import {
   GraduationCap,
   BriefcaseBusiness,
   Award,
   ArrowUpRight,
-  CalendarDays
+  CalendarDays,
+  type LucideIcon,
 } from 'lucide-react'
 
-const journey = [
+type CategoryKey = 'formation' | 'experience' | 'certification'
+type Filter = 'all' | CategoryKey
+
+type JourneyItem = {
+  category: CategoryKey
+  title: string
+  place: string
+  date: string
+  current?: boolean
+}
+
+const categories: {
+  key: CategoryKey
+  filterLabel: string
+  heading: string
+  icon: LucideIcon
+}[] = [
+  { key: 'formation', filterLabel: 'Formation', heading: 'Formation', icon: GraduationCap },
+  { key: 'experience', filterLabel: 'Expérience', heading: 'Expérience professionnelle', icon: BriefcaseBusiness },
+  { key: 'certification', filterLabel: 'Certification', heading: 'Certification', icon: Award },
+]
+
+const journey: JourneyItem[] = [
   {
-    icon: GraduationCap,
-    label: 'FORMATION',
+    category: 'formation',
     title: 'Master 1 Architecture et Développement Logiciel',
     place: 'Ingetis · Paris · France',
-    date: '2026 – 2027 (en cours)',
+    date: '2026 – 2027',
+    current: true,
   },
   {
-  icon: GraduationCap,
-  label: 'FORMATION',
-  title: 'Master 1 en Génie Logiciel',
-  place: "IFRI · Université d'Abomey-Calavi · Bénin",
-  date: '2025 – 2026',
-},
+    category: 'formation',
+    title: 'Master 1 en Génie Logiciel',
+    place: "IFRI · Université d'Abomey-Calavi · Bénin",
+    date: '2025 – 2026',
+  },
   {
-    icon: GraduationCap,
-    label: 'FORMATION',
+    category: 'formation',
     title: 'Licence en Génie Logiciel',
     place: "IFRI · Université d'Abomey-Calavi · Bénin",
     date: '2021 – 2025',
   },
   {
-    icon: BriefcaseBusiness,
-    label: 'EXPÉRIENCE PROFESSIONNELLE',
+    category: 'experience',
     title: 'Stagiaire en développement et maintenance informatique',
     place: 'Logic Informatique & Électronique · Cotonou · Bénin',
     date: 'Nov. 2023 – Mai 2024',
   },
   {
-    icon: BriefcaseBusiness,
-    label: 'EXPÉRIENCE PROFESSIONNELLE',
+    category: 'experience',
     title: 'Stagiaire en développement informatique',
     place: "Ministère de l'Économie et des Finances · Cotonou · Bénin",
     date: 'Avril 2023 – Juil. 2023',
   },
   {
-    icon: Award,
-    label: 'CERTIFICATION',
+    category: 'certification',
     title: 'General English for Computer',
-    place: "Cabinet International de Langues · Abomey-Calavi · Bénin",
+    place: 'Cabinet International de Langues · Abomey-Calavi · Bénin',
     date: '2022',
   },
 ]
 
 export default function About() {
+  const [activeFilter, setActiveFilter] = useState<Filter>('all')
+
+  // Groupes affichés : tous, ou uniquement la catégorie choisie
+  const groups = categories
+    .filter((category) => activeFilter === 'all' || activeFilter === category.key)
+    .map((category) => ({
+      ...category,
+      items: journey.filter((item) => item.category === category.key),
+    }))
+    .filter((group) => group.items.length > 0)
+
   return (
     <section id="about" className="about-section">
       <div className="about-container">
@@ -117,24 +147,84 @@ export default function About() {
           </div>
 
           {/* Parcours */}
-          <div className="about-cards">
-            {journey.map(({ icon: Icon, label, title, place, date }) => (
-              <article className="about-card" key={`${title}-${date}`}>
-                <div className="about-card-icon">
-                  <Icon size={23} />
-                </div>
+          <div className="about-journey">
 
-                <div>
-                  <span className="about-card-label">{label}</span>
-                  <h4>{title}</h4>
-                  <p>{place}</p>
-                  <p className="about-card-date">
-                    <CalendarDays size={14} />
-                    <span>{date}</span>
-                  </p>
+            {/* Filtres : mêmes classes que la section Projets */}
+            <div
+              className="projects-filters about-filters"
+              role="group"
+              aria-label="Filtrer le parcours par catégorie"
+            >
+              <button
+                type="button"
+                className={activeFilter === 'all' ? 'project-filter active' : 'project-filter'}
+                aria-pressed={activeFilter === 'all'}
+                onClick={() => setActiveFilter('all')}
+              >
+                Tout
+                <span className="about-filter-count">{journey.length}</span>
+              </button>
+
+              {categories.map((category) => {
+                const count = journey.filter((item) => item.category === category.key).length
+
+                return (
+                  <button
+                    key={category.key}
+                    type="button"
+                    className={
+                      activeFilter === category.key
+                        ? 'project-filter active'
+                        : 'project-filter'
+                    }
+                    aria-pressed={activeFilter === category.key}
+                    onClick={() => setActiveFilter(category.key)}
+                  >
+                    {category.filterLabel}
+                    <span className="about-filter-count">{count}</span>
+                  </button>
+                )
+              })}
+            </div>
+
+            {/* Groupes de cartes */}
+            <div className="about-groups">
+              {groups.map(({ key, heading, icon: Icon, items }) => (
+                <div className="about-group" key={key}>
+                  <h4 className="about-group-heading">
+                    <Icon size={16} aria-hidden="true" />
+                    {heading}
+                  </h4>
+
+                  <div className="about-group-list">
+                    {items.map((item) => (
+                      <article
+                        className="about-card"
+                        key={`${item.title}-${item.date}`}
+                      >
+                        <div className="about-card-icon">
+                          <Icon size={23} />
+                        </div>
+
+                        <div>
+                          <h4>
+                            {item.title}
+                            {item.current && (
+                              <span className="about-card-current">En cours</span>
+                            )}
+                          </h4>
+                          <p>{item.place}</p>
+                          <p className="about-card-date">
+                            <CalendarDays size={14} />
+                            <span>{item.date}</span>
+                          </p>
+                        </div>
+                      </article>
+                    ))}
+                  </div>
                 </div>
-              </article>
-            ))}
+              ))}
+            </div>
           </div>
 
         </div>

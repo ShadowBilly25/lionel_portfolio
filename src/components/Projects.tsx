@@ -1,234 +1,357 @@
+
 import { useState } from 'react'
 import {
-  GraduationCap,
-  BriefcaseBusiness,
-  Award,
-  ArrowUpRight,
-  CalendarDays,
-  type LucideIcon,
+    ExternalLink,
+    ArrowUpRight,
+    FolderCode,
 } from 'lucide-react'
 
-type CategoryKey = 'formation' | 'experience' | 'certification'
-type Filter = 'all' | CategoryKey
 
-type JourneyItem = {
-  category: CategoryKey
-  title: string
-  place: string
-  date: string
-  current?: boolean
+import {
+    FaGithub,
+} from 'react-icons/fa6'
+
+type Project = {
+    id: number
+    title: string
+    description: string
+    category: string
+    technologies: string[]
+    image: string
+    github?: string
+    demo?: string
+    featured?: boolean
+    credentials?: {
+        email: string
+        password: string
+        role: string
+    }
 }
 
-const categories: {
-  key: CategoryKey
-  filterLabel: string
-  heading: string
-  icon: LucideIcon
-}[] = [
-  { key: 'formation', filterLabel: 'Formation', heading: 'Formation', icon: GraduationCap },
-  { key: 'experience', filterLabel: 'Expérience', heading: 'Expérience professionnelle', icon: BriefcaseBusiness },
-  { key: 'certification', filterLabel: 'Certification', heading: 'Certification', icon: Award },
+// Ajoute ici uniquement tes véritables projets.
+// Les images doivent être placées dans public/images/projects/.
+
+
+const projects: Project[] = [
+    {
+        id: 1,
+        title: 'EventHallManager',
+        description:
+            "Conception et développement d'une application web de gestion de salles événementielles et de réservations. L'application permet aux administrateurs de gérer les salles, les utilisateurs et les réservations, tandis que les utilisateurs peuvent consulter les disponibilités et suivre leurs réservations. Elle intègre une authentification avec gestion des rôles et des tableaux de bord dédiés.",
+        category: 'Full Stack',
+        technologies: [
+            'Java 17',
+            'Spring Boot 3.2',
+            'Spring MVC',
+            'Spring Data JPA',
+            'PostgreSQL',
+            'Maven',
+            'JSP',
+            'JSTL',
+        ],
+        image: '/images/projects/EventHallManager.PNG',
+        github: 'https://github.com/ShadowBilly25/EventHallManagerPerso',
+        demo: 'https://eventhallmanagerperso.onrender.com/login',
+        featured: true,
+    },
+
+
+    {
+        id: 2,
+        title: 'SFMC Bénin',
+        description:
+            "Développement collaboratif d'une plateforme web de gestion industrielle basée sur une architecture microservices. L'application centralise la gestion des produits, des utilisateurs, des clients et des commandes. Elle intègre une authentification JWT, une API Gateway, un système de découverte Eureka et un workflow de suivi des commandes.",
+        category: 'Full Stack',
+        technologies: [
+            'React',
+            'Vite',
+            'Tailwind CSS',
+            'Java',
+            'Spring Boot',
+            'Spring Cloud',
+            'Eureka',
+            'API Gateway',
+            'RabbitMQ',
+            'PostgreSQL',
+            'Docker',
+            'JWT',
+        ],
+        image: '/images/projects/sfmc-benin.png',
+        github: 'https://github.com/ShadowBilly25/SFMC-Benin',
+        demo: '',
+        featured: true,
+    },
+    {
+        id: 3,
+        title: 'AssetFlow',
+        description:
+            "Application web de gestion du patrimoine et des équipements d'une organisation. Elle centralise le suivi des immobilisations, des stocks de fournitures, des affectations aux employés, des interventions de maintenance et des inventaires, avec une authentification sécurisée et une gestion des utilisateurs et des permissions.",
+        category: 'Full Stack',
+        technologies: [
+            'React',
+            'TypeScript',
+            'React Router',
+            'Axios',
+            'PostgreSQL',
+            'Laravel',
+            'Docker'
+        ],
+        image: '/images/projects/AssetFlow.png',
+        github: 'https://github.com/ShadowBilly25/AssetFlow',
+        demo: 'https://assetflow-gules.vercel.app/',
+        credentials: {
+            email: 'demo@assetflow.test',
+            password: 'TON_MOT_DE_PASSE_DEMO',
+            role: 'Gestionnaire de parc - Démo',
+        },
+        featured: true,
+    },
+
+
+    {
+        id: 4,
+        title: 'NAYA Studio',
+        description:
+            "Conception et développement d'un site vitrine premium pour un studio créatif indépendant. Le projet met en œuvre une direction artistique expérimentale, une identité visuelle immersive, des animations fluides et une expérience responsive. L'architecture repose exclusivement sur React et TypeScript, avec un routage dynamique et des données locales.",
+        category: 'Frontend',
+        technologies: [
+            'React 19',
+            'TypeScript',
+            'Vite',
+            'Tailwind CSS 4',
+            'React Router',
+            'Motion',
+            'Lucide React'
+        ],
+        image: '/images/projects/naya-studio.png',
+        github: 'https://github.com/ShadowBilly25/naya-studio',
+        demo: 'https://naya-studio-coral.vercel.app/',
+        featured: true,
+    },
+
+
+    {
+        id: 5,
+        title: 'AURA Hospitality',
+        description:
+            "Conception et développement d'une expérience web immersive pour un concept de resort tropical haut de gamme. Le projet propose une interface cinématique présentant des hébergements, des expériences exclusives, des espaces de restauration et une galerie immersive. Il intègre des animations fluides, une navigation multipage, des formulaires interactifs et une interface responsive. L'ensemble repose sur une architecture exclusivement frontend avec des données locales.",
+        category: 'Frontend',
+        technologies: [
+            'React 19',
+            'TypeScript',
+            'Vite 8',
+            'Tailwind CSS 4',
+            'React Router 7',
+            'Motion',
+            'GSAP',
+            'Lucide React',
+            'React Hook Form',
+            'Zod'
+        ],
+        image: '/images/projects/aura-hospitality.png',
+        github: 'https://github.com/ShadowBilly25/Aura-Hospitality',
+        demo: 'https://aura-hospitality.vercel.app/',
+
+        featured: true,
+    },
+
+    {
+        id: 6,
+        title: 'ATELIER 229',
+        description:
+            "Conception et développement d'une boutique e-commerce frontend dédiée à la mode et à l'artisanat inspirés du patrimoine béninois. Le projet propose une direction artistique heritage et vibrante, une présentation immersive des collections, des fiches produits, un panier interactif et un parcours de commande responsive. L'interface est développée avec React et TypeScript, à partir de données locales.",
+        category: 'Frontend',
+        technologies: [
+            'React',
+            'TypeScript',
+            'Vite 8',
+            'Tailwind CSS 4',
+            'React Router',
+            'Lucide React'
+        ],
+        image: '/images/projects/atelier-229.png',
+        github: 'https://github.com/ShadowBilly25/Atelier-229',
+        demo: 'https://atelier-229-rho.vercel.app/',
+        featured: true,
+    },
+
+
+
+
 ]
 
-const journey: JourneyItem[] = [
-  {
-    category: 'formation',
-    title: 'Master 1 Architecture et Développement Logiciel',
-    place: 'Ingetis · Paris · France',
-    date: '2026 – 2027',
-    current: true,
-  },
-  {
-    category: 'formation',
-    title: 'Master 1 en Génie Logiciel',
-    place: "IFRI · Université d'Abomey-Calavi · Bénin",
-    date: '2025 – 2026',
-  },
-  {
-    category: 'formation',
-    title: 'Licence en Génie Logiciel',
-    place: "IFRI · Université d'Abomey-Calavi · Bénin",
-    date: '2021 – 2025',
-  },
-  {
-    category: 'experience',
-    title: 'Stagiaire en développement et maintenance informatique',
-    place: 'Logic Informatique & Électronique · Cotonou · Bénin',
-    date: 'Nov. 2023 – Mai 2024',
-  },
-  {
-    category: 'experience',
-    title: 'Stagiaire en développement informatique',
-    place: "Ministère de l'Économie et des Finances · Cotonou · Bénin",
-    date: 'Avril 2023 – Juil. 2023',
-  },
-  {
-    category: 'certification',
-    title: 'General English for Computer',
-    place: 'Cabinet International de Langues · Abomey-Calavi · Bénin',
-    date: '2022',
-  },
+
+const categories = [
+    'Tous',
+    'Full Stack',
+    'Frontend',
+    'Backend',
 ]
 
-export default function About() {
-  const [activeFilter, setActiveFilter] = useState<Filter>('all')
+export default function Projects() {
+    const [activeCategory, setActiveCategory] = useState('Tous')
 
-  // Groupes affichés : tous, ou uniquement la catégorie choisie
-  const groups = categories
-    .filter((category) => activeFilter === 'all' || activeFilter === category.key)
-    .map((category) => ({
-      ...category,
-      items: journey.filter((item) => item.category === category.key),
-    }))
-    .filter((group) => group.items.length > 0)
+    const filteredProjects =
+        activeCategory === 'Tous'
+            ? projects
+            : projects.filter(
+                (project) => project.category === activeCategory
+            )
 
-  return (
-    <section id="about" className="about-section">
-      <div className="about-container">
+    return (
+        <section id="projects" className="projects-section">
+            <div className="projects-container">
 
-        {/* En-tête */}
-        <div className="section-heading">
-          <span className="section-label">DÉCOUVRONS MON PARCOURS</span>
-          <h2>
-            À propos <span>de moi.</span>
-          </h2>
-          <p>
-            Un parcours orienté vers la conception
-            et le développement de solutions logicielles.
-          </p>
-        </div>
+                {/* Heading */}
+                <div className="section-heading">
+                    <span className="section-label">
+                        MES RÉALISATIONS
+                    </span>
 
-        <div className="about-grid">
+                    <h2>
+                        Projets <span>sélectionnés.</span>
+                    </h2>
 
-          {/* Présentation */}
-          <div className="about-content">
-            <h3>
-              Développeur full stack,
-              <span> formé au génie logiciel.</span>
-            </h3>
-
-            <p>
-              Mon parcours a commencé au Bénin, où j'ai obtenu une
-              Licence en Génie Logiciel à l'Institut de Formation et
-              de Recherche en Informatique (IFRI), au sein de
-              l'Université d'Abomey-Calavi. J'y ai construit mes bases
-              en programmation, en conception logicielle et en gestion
-              de bases de données relationnelles.
-            </p>
-
-            <p>
-              Je les ai mises en pratique lors de deux stages à Cotonou :
-              au Ministère de l'Économie et des Finances, où j'ai
-              participé au développement d'une application web de
-              gestion de fournitures, matériels et mobiliers pour la
-              DSI (JSF, PostgreSQL), puis chez Logic Informatique
-              &amp; Électronique, où j'ai travaillé sur des
-              applications en PHP/Laravel avec MySQL et assuré la
-              maintenance d'ordinateurs.
-            </p>
-
-            <p>
-              Depuis septembre 2026, je suis en Master 1 Architecture et
-              Développement Logiciel à Ingetis, à Paris. J'y approfondis
-              la conception de systèmes robustes et évolutifs, avec une
-              attention constante à la qualité du code et à la
-              maintenabilité.
-            </p>
-
-            <p className="about-availability">
-              <span className="about-availability-dot" aria-hidden="true" />
-              Recherche un stage ou une alternance · disponible immédiatement
-            </p>
-
-            <a href="#projects" className="about-link">
-              Découvrir mes réalisations
-              <ArrowUpRight size={18} />
-            </a>
-          </div>
-
-          {/* Parcours */}
-          <div className="about-journey">
-
-            {/* Filtres : mêmes classes que la section Projets */}
-            <div
-              className="projects-filters about-filters"
-              role="group"
-              aria-label="Filtrer le parcours par catégorie"
-            >
-              <button
-                type="button"
-                className={activeFilter === 'all' ? 'project-filter active' : 'project-filter'}
-                aria-pressed={activeFilter === 'all'}
-                onClick={() => setActiveFilter('all')}
-              >
-                Tout
-                <span className="about-filter-count">{journey.length}</span>
-              </button>
-
-              {categories.map((category) => {
-                const count = journey.filter((item) => item.category === category.key).length
-
-                return (
-                  <button
-                    key={category.key}
-                    type="button"
-                    className={
-                      activeFilter === category.key
-                        ? 'project-filter active'
-                        : 'project-filter'
-                    }
-                    aria-pressed={activeFilter === category.key}
-                    onClick={() => setActiveFilter(category.key)}
-                  >
-                    {category.filterLabel}
-                    <span className="about-filter-count">{count}</span>
-                  </button>
-                )
-              })}
-            </div>
-
-            {/* Groupes de cartes */}
-            <div className="about-groups">
-              {groups.map(({ key, heading, icon: Icon, items }) => (
-                <div className="about-group" key={key}>
-                  <h4 className="about-group-heading">
-                    <Icon size={16} aria-hidden="true" />
-                    {heading}
-                  </h4>
-
-                  <div className="about-group-list">
-                    {items.map((item) => (
-                      <article
-                        className="about-card"
-                        key={`${item.title}-${item.date}`}
-                      >
-                        <div className="about-card-icon">
-                          <Icon size={23} />
-                        </div>
-
-                        <div>
-                          <h4>
-                            {item.title}
-                            {item.current && (
-                              <span className="about-card-current">En cours</span>
-                            )}
-                          </h4>
-                          <p>{item.place}</p>
-                          <p className="about-card-date">
-                            <CalendarDays size={14} />
-                            <span>{item.date}</span>
-                          </p>
-                        </div>
-                      </article>
-                    ))}
-                  </div>
+                    <p>
+                        Une sélection de projets illustrant mon
+                        expérience en conception et développement
+                        d'applications logicielles.
+                    </p>
                 </div>
-              ))}
-            </div>
-          </div>
 
-        </div>
-      </div>
-    </section>
-  )
+                {/* Filters */}
+                <div className="projects-filters">
+                    {categories.map((category) => (
+                        <button
+                            key={category}
+                            className={
+                                activeCategory === category
+                                    ? 'project-filter active'
+                                    : 'project-filter'
+                            }
+                            onClick={() => setActiveCategory(category)}
+                        >
+                            {category}
+                        </button>
+                    ))}
+                </div>
+
+                {/* Project grid */}
+                {filteredProjects.length > 0 ? (
+                    <div className="projects-grid">
+
+                        {filteredProjects.map((project) => (
+                            <article
+                                className="project-card"
+                                key={project.id}
+                            >
+
+                                {/* Image */}
+                                <div className="project-image-wrapper">
+                                    <img
+                                        src={project.image}
+                                        alt={`Capture d'écran du projet ${project.title}`}
+                                        className="project-image"
+                                        loading="lazy"
+                                    />
+
+                                    {project.featured && (
+                                        <span className="project-featured">
+                                            Projet principal
+                                        </span>
+                                    )}
+                                </div>
+
+                                {/* Content */}
+                                <div className="project-content">
+
+                                    <span className="project-category">
+                                        {project.category}
+                                    </span>
+
+                                    <h3>{project.title}</h3>
+
+                                    <p>{project.description}</p>
+
+                                    {/* Technologies */}
+                                    <div className="project-technologies">
+                                        {project.technologies.map((tech) => (
+                                            <span key={tech}>{tech}</span>
+                                        ))}
+                                    </div>
+
+                                    {/* Links */}
+                                    <div className="project-links">
+
+                                        {project.github && (
+                                            <a
+                                                href={project.github}
+                                                target="_blank"
+                                                rel="noopener noreferrer"
+                                                aria-label={`Code source de ${project.title}`}
+                                            >
+                                                <FaGithub size={17} />
+                                                GitHub
+                                            </a>
+                                        )}
+
+                                        {project.demo && (
+                                            <a
+                                                href={project.demo}
+                                                target="_blank"
+                                                rel="noopener noreferrer"
+                                                aria-label={`Démo de ${project.title}`}
+                                            >
+                                                <ExternalLink size={17} />
+                                                Démo
+                                            </a>
+                                        )}
+
+                                        <span className="project-arrow">
+                                            <ArrowUpRight size={19} />
+                                        </span>
+
+                                    </div>
+                                </div>
+
+                            </article>
+                        ))}
+
+                    </div>
+                ) : (
+                    <div className="projects-empty">
+                        <div className="projects-empty-icon">
+                            <FolderCode size={35} />
+                        </div>
+
+                        <h3>Mes projets arrivent bientôt.</h3>
+
+                        <p>
+                            Cette section présentera mes réalisations
+                            en développement web et logiciel.
+                        </p>
+                    </div>
+                )}
+
+                {/* GitHub CTA */}
+                <div className="projects-github">
+                    <p>
+                        Retrouvez également mes travaux et mon code source
+                        sur GitHub.
+                    </p>
+
+                    <a
+                        href="https://github.com/ShadowBilly25"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                    >
+                        <FaGithub size={18} />
+                        Explorer mon GitHub
+                        <ArrowUpRight size={16} />
+                    </a>
+                </div>
+
+            </div>
+        </section>
+    )
 }
