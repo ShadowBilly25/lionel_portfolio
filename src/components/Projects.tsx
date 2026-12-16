@@ -175,7 +175,7 @@ const projects: Project[] = [
         featured: true,
     },
 
-        {
+    {
         id: 7,
         title: 'CineMatch',
         description:
@@ -194,6 +194,32 @@ const projects: Project[] = [
         github: 'https://github.com/ShadowBilly25/tp1_streamlit',
         demo: 'https://recommandationsystem-streamlit.onrender.com/',
         featured: true,
+    },
+
+    {
+        id: 8,
+        title: 'User Management API',
+        description:
+            "Conception et développement d'une API REST de gestion des utilisateurs avec authentification JWT. L'API permet l'inscription, la connexion, la consultation du profil connecté et la déconnexion avec invalidation du jeton, ainsi qu'un CRUD complet des utilisateurs protégé par middleware. Les données sont validées côté serveur et les erreurs sont renvoyées au format JSON. Le projet est conteneurisé avec Docker et déployé sur Render.",
+        category: 'Backend',
+        technologies: [
+            'PHP 8.4',
+            'Laravel 13',
+            'JWT',
+            'REST API',
+            'SQLite',
+            'Docker',
+            'Postman',
+        ],
+        image: '/images/projects/user-management-api.png',
+        github: 'https://github.com/ShadowBilly25/user-management-php',
+        demo: 'https://user-management-php-api.onrender.com/api/login',
+        credentials: {
+            email: 'jean@gmail.com',
+            password: 'password',
+            role: 'Compte de démonstration',
+        },
+        featured: false,
     },
 
 
