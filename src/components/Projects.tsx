@@ -175,6 +175,27 @@ const projects: Project[] = [
         featured: true,
     },
 
+        {
+        id: 7,
+        title: 'CineMatch',
+        description:
+            "Conception et développement d'un système de recommandation de films basé sur le jeu de données MovieLens 100k. L'application met en œuvre un filtrage collaboratif item-item fondé sur la similarité cosinus pour suggérer des films proches d'un titre sélectionné et générer des recommandations personnalisées pour chaque utilisateur, à partir de ses films les mieux notés. Elle propose une interface interactive avec visualisation des scores de similarité.",
+        category: 'Data & IA',
+        technologies: [
+            'Python',
+            'Streamlit',
+            'Pandas',
+            'NumPy',
+            'Scikit-learn',
+            'Filtrage collaboratif',
+            'Similarité cosinus',
+        ],
+        image: '/images/projects/recommandation-system.png',
+        github: 'https://github.com/ShadowBilly25/tp1_streamlit',
+        demo: 'https://recommandationsystem-streamlit.onrender.com/',
+        featured: true,
+    },
+
 
 
 
@@ -186,6 +207,7 @@ const categories = [
     'Full Stack',
     'Frontend',
     'Backend',
+    'Data & IA',
 ]
 
 export default function Projects() {
