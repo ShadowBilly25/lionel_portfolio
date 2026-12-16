@@ -213,7 +213,7 @@ const projects: Project[] = [
         ],
         image: '/images/projects/user-management-api.png',
         github: 'https://github.com/ShadowBilly25/user-management-php',
-        demo: 'https://user-management-php-api.onrender.com/api/login',
+        demo: 'https://user-management-php-api.onrender.com/',
         credentials: {
             email: 'jean@gmail.com',
             password: 'password',
